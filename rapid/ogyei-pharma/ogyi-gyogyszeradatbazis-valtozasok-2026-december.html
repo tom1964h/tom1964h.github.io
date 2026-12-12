@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gyógyszeradatbázis Monitor, 2026. december 11.</title>
+<link rel="alternate" hreflang="en" href="hungary-drug-database-changes-2026-december.html">
+<style>
+:root { --bg: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --s1: #86b6ef; --s2: #5598e7; --s3: #256abf;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835; --s1: #184f95; --s2: #256abf; --s3: #6da7ec; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835; --s1: #184f95; --s2: #256abf; --s3: #6da7ec; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+.oldal { max-width: 60rem; margin: 0 auto; display: grid; gap: 2rem; padding-block: 1.5rem 2.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.oldal > * { min-width: 0; }
+.nyelv { margin: 0 0 .6rem; font-size: .85rem; }
+.nyelv a { color: var(--fg2); }
+h1 { font-size: 1.4rem; line-height: 1.25; margin: 0; text-wrap: balance; max-width: 64ch; }
+h2 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 .6rem; text-wrap: balance; }
+.alcim { margin: .45rem 0 0; color: var(--fg2); font-size: .95rem; line-height: 1.45; max-width: 75ch; }
+.megj { color: var(--fg2); font-size: .8rem; margin: .6rem 0 0; max-width: 80ch; line-height: 1.5; }
+
+/* táblázatok */
+.tabla-keret { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; vertical-align: baseline; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--grid); }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-weight: 500; color: var(--fg2); font-size: .8rem; border-bottom-color: var(--axis); vertical-align: bottom; }
+tbody th { font-weight: 400; }
+.szam { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+thead th.szam { white-space: normal; }
+td.elo { color: var(--fg2); }
+td.akt { font-weight: 600; }
+.al { display: block; font-size: .74rem; color: var(--fg2); font-weight: 400; white-space: normal; }
+.halvany { color: var(--fg2); }
+.mutatok col.c1 { width: 50%; }
+
+/* ábra: csoportosított vízszintes sávok, időrendben (felül a legrégebbi) */
+.jelm { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .2rem 0 1rem; padding: 0; list-style: none;
+  color: var(--fg2); font-size: .82rem; }
+.jelm li { display: flex; align-items: center; gap: .45rem; }
+.minta { display: inline-block; width: 1rem; height: .65rem; border-radius: 2px; }
+.m1 { background: var(--s1); } .m2 { background: var(--s2); } .m3 { background: var(--s3); }
+.abra { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); column-gap: .9rem; row-gap: .55rem;
+  font-size: .8rem; }
+.cimke { grid-column: 1; align-self: center; text-align: right; color: var(--fg); line-height: 1.25; }
+.savok { grid-column: 2; position: relative; display: grid; gap: 2px; padding: 3px 0; margin-right: 2.6rem;
+  border-left: 1px solid var(--axis);
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--lepes) * 100% - 1px),
+    var(--grid) calc(var(--lepes) * 100% - 1px), var(--grid) calc(var(--lepes) * 100%)); }
+.sav { position: relative; height: .5rem; width: calc(var(--v) * 100%); border-radius: 0 4px 4px 0; }
+.sav.s1 { background: var(--s1); } .sav.s2 { background: var(--s2); } .sav.s3 { background: var(--s3); }
+.sav.nulla { width: 0; }
+.ertek { position: absolute; left: calc(100% + .35rem); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font-variant-numeric: tabular-nums; font-size: .72rem; color: var(--fg); font-weight: 600; }
+.tengely { grid-column: 2; position: relative; height: 1.1rem; margin-right: 2.6rem; color: var(--fg2);
+  font-size: .72rem; font-variant-numeric: tabular-nums; }
+.tick { position: absolute; left: calc(var(--p) * 100%); transform: translateX(-50%); }
+.xcim { grid-column: 2; color: var(--fg2); font-size: .74rem; margin-top: -.2rem; }
+details { margin-top: 1rem; border-top: 1px solid var(--grid); padding-top: .8rem; }
+summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+@media (max-width: 47.5rem) {
+  .abra { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
+  .cimke { grid-column: 1; text-align: left; margin-top: .45rem; }
+  .savok, .tengely, .xcim { grid-column: 1; }
+}
+
+/* értékelés, megjegyzések */
+.ertekeles { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; line-height: 1.5; max-width: 75ch; }
+.megjegyzesek a { color: var(--fg2); }
+.megjegyzesek { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; color: var(--fg2); font-size: .8rem;
+  line-height: 1.5; max-width: 80ch; }
+@media (max-width: 36rem) {
+  h1 { font-size: 1.2rem; }
+  .lista thead { display: none; }
+  .lista tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; padding: .55rem 0;
+    border-bottom: 1px solid var(--grid); }
+  .lista td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  .lista td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .lista td[data-cimke]::before { content: attr(data-cimke); display: block; color: var(--fg2); font-size: .72rem;
+    font-weight: 400; }
+}
+</style>
+<style id="rapid-fejlec-stilus">
+html { scroll-padding-top: 4.5rem; }
+.rapid-fejlec { position: -webkit-sticky; position: sticky; top: 0; z-index: 1000; box-sizing: border-box;
+  background: Navy; color: #fff; font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  padding: .45rem max(.75rem, env(safe-area-inset-left)); margin: 0 0 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.rapid-fejlec nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: 15px; line-height: 1.4; }
+.rapid-fejlec a { color: orange; text-decoration: none; }
+.rapid-fejlec a:hover, .rapid-fejlec a:focus-visible { color: #ffd27a; text-decoration: underline; }
+.rapid-fejlec .rcim { font-size: 14px; line-height: 1.35; color: #e3e6ff; margin-top: .15rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rapid-fejlec h1.rcim { font-size: 1.25rem; font-weight: bold; color: #fff; margin: 0 0 .15rem 0; white-space: normal; }
+@media print { .rapid-fejlec { position: static; box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="rapid-fejlec"><nav><a href="../">← Rapid elemzések</a><a href="../../">Főoldal</a><a href="hungary-drug-database-changes-2026-december.html" hreflang="en">English</a></nav><div class="rcim" title="Gyógyszeradatbázis Monitor, 2026. december 11.">Gyógyszeradatbázis Monitor, 2026. december 11.</div></header>
+<main class="oldal">
+<header>
+<p class="nyelv"><a href="hungary-drug-database-changes-2026-december.html" hreflang="en" lang="en">English</a></p>
+<h1>2026. december 11‑én 41 686 tétel szerepelt az OGYI gyógyszer-adatbázisában: négy hét alatt 237 új tétel jelent meg, 292 kimaradt</h1>
+<p class="alcim">Az OGYI nyilvános gyógyszer-adatbázisának (TK-lista) változásai tételenként, 2026. november 13. és december 11. között, az előző időszakkal összevetve</p>
+</header>
+<section aria-labelledby="fo-cim">
+<h2 id="fo-cim">Fő mutatók</h2>
+<div class="tabla-keret"><table class="mutatok">
+<colgroup><col class="c1"><col><col></colgroup>
+<thead><tr><th scope="col">Mutató</th><th scope="col" class="szam">nov. 13. – dec. 11.</th><th scope="col" class="szam">okt. 16. – nov. 13.</th></tr></thead>
+<tbody><tr><th scope="row">Tételek száma az időszak végén</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">41 686</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">41 741</td></tr><tr><th scope="row">Új tétel</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">237<span class="al">206 új törzsszámon, 31 új kiszerelés</span></td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">229<span class="al">186 új törzsszámon, 43 új kiszerelés</span></td></tr><tr><th scope="row">Kimaradt tétel</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">292<span class="al">239 teljes törzsszám, 53 csak kiszerelés</span></td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">166<span class="al">147 teljes törzsszám, 19 csak kiszerelés</span></td></tr><tr><th scope="row">Nettó változás</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">−55</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">+63</td></tr><tr><th scope="row">Változott tétel (a mindkét időpontban szereplők közül)</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">1 275</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">951</td></tr><tr><th scope="row">Valódi új hatóanyag</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">9<span class="al">ebből 1 üres hatóanyag-mezővel</span></td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">1</td></tr><tr><th scope="row">Valódi új hatóanyag-kombináció</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">0</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">1</td></tr><tr><th scope="row">Hatóanyag-szintű kivonás</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">6</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">6</td></tr><tr><th scope="row">Új márkanév</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">38</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">27</td></tr><tr><th scope="row">A listáról eltűnt márkanév</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">40</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">22</td></tr><tr><th scope="row">Termékhiánnyal érintett tétel az időszak végén</th><td class="szam akt" data-cimke="nov. 13. – dec. 11.">4 419</td><td class="szam elo" data-cimke="okt. 16. – nov. 13.">4 259</td></tr></tbody>
+</table></div>
+<p class="megj">Az előző időszak az október 16‑i és a november 13‑i lista összevetése (négy hét).</p>
+</section>
+<section aria-labelledby="ert-cim">
+<h2 id="ert-cim">Értékelés</h2>
+<ul class="ertekeles"><li>Négy hét alatt 237 új tétel jelent meg és 292 kimaradt; a tételszám nettó változása −55 (az előző időszakban +63).</li><li>Az új tételek közül a legtöbb a RUXOLITINIB ZENTIVA (40), az EDOXABAN STADA ARZNEIMITTEL (38) és a DIWLEIZ (21) márkanévhez tartozott. A kimaradt tételek közül 239 a teljes törzsszámmal együtt tűnt el; a legtöbb kimaradt tétel az ESCITALOPRAM GRINDEKS (36), a SITAGLIPTIN TEVA (27) és a CLOZAPINE STADA (22) márkanévhez tartozott.</li><li>A mindkét időpontban szereplő tételek közül 1 275 változott. A legtöbb változás a termékhiány-jelzőt érintette (513 tétel: 363 új jelölés, 150 megszűnt jelzés); a termékhiánnyal érintett tételek száma: 4 259 → 4 419.</li><li>A hatóanyag-mező 176 tételen változott, főként adatkarbantartásként: 104 esetben sónév került be vagy maradt el, 25 esetben csak a kis- és nagybetű, a szóköz vagy a sorrend változott, 47 esetben egyéb átírás (írásmód, nevezéktan) történt.</li><li>9 valódi új hatóanyag jelent meg (ebből 1, az ICOTYDE hatóanyaga, üres hatóanyag-mezővel került a listára), új hatóanyag-kombináció nem. Hatóanyag-szintű kivonás 6 volt; ezek közül 3 hatóanyag (macimorelin acetate, niflumic acid és sodium oxybate) teljesen eltűnt a listáról.</li></ul>
+</section>
+<section aria-labelledby="abra-cim">
+<h2 id="abra-cim">Mely adatmezők változtak?</h2>
+<p class="alcim" style="margin-top:0">Változott tételek száma mezőnként, a mindkét időpontban szereplő tételeken, három egymást követő időszakban</p>
+<figure style="margin:0">
+<ul class="jelm"><li><span class="minta m1" aria-hidden="true"></span>szept. 16. – okt. 16.</li><li><span class="minta m2" aria-hidden="true"></span>okt. 16. – nov. 13.</li><li><span class="minta m3" aria-hidden="true"></span>nov. 13. – dec. 11.</li></ul>
+<div class="abra" role="img" aria-label="Csoportosított sávdiagram. Változott tételek száma mezőnként, a mindkét időpontban szereplő tételeken, három egymást követő időszakban (szept. 16. – okt. 16., okt. 16. – nov. 13., nov. 13. – dec. 11.): Termékhiány-jelző 407, 393, 513; Véglegminta-jelző 132, 112, 291; Alaki hiba-jelző 205, 77, 182; Hatóanyag (INN) 38, 37, 176; Csomagolás részletezése 250, 19, 55; Forgalomba hozatali engedély jogosultja 60, 176, 52; Kiadhatóság 25, 19, 16; Törzskönyvezés dátuma 8, 0, 12; ATC-kód 9, 18, 8; Kiszerelés 6, 0, 7; Név 42, 109, 2; Kiadhatósági alcsoport 112, 10, 1; Biztonsági elemek 0, 1, 0. Minden érték a táblázatban is megvan." style="--lepes:0.166667">
+<div class="cimke">Termékhiány-jelző</div>
+<div class="savok"><div class="sav s1" style="--v:0.6783" title="szept. 16. – okt. 16.: 407"></div><div class="sav s2" style="--v:0.6550" title="okt. 16. – nov. 13.: 393"></div><div class="sav s3" style="--v:0.8550" title="nov. 13. – dec. 11.: 513"><span class="ertek">513</span></div></div>
+<div class="cimke">Véglegminta-jelző</div>
+<div class="savok"><div class="sav s1" style="--v:0.2200" title="szept. 16. – okt. 16.: 132"></div><div class="sav s2" style="--v:0.1867" title="okt. 16. – nov. 13.: 112"></div><div class="sav s3" style="--v:0.4850" title="nov. 13. – dec. 11.: 291"><span class="ertek">291</span></div></div>
+<div class="cimke">Alaki hiba-jelző</div>
+<div class="savok"><div class="sav s1" style="--v:0.3417" title="szept. 16. – okt. 16.: 205"></div><div class="sav s2" style="--v:0.1283" title="okt. 16. – nov. 13.: 77"></div><div class="sav s3" style="--v:0.3033" title="nov. 13. – dec. 11.: 182"><span class="ertek">182</span></div></div>
+<div class="cimke">Hatóanyag (INN)</div>
+<div class="savok"><div class="sav s1" style="--v:0.0633" title="szept. 16. – okt. 16.: 38"></div><div class="sav s2" style="--v:0.0617" title="okt. 16. – nov. 13.: 37"></div><div class="sav s3" style="--v:0.2933" title="nov. 13. – dec. 11.: 176"><span class="ertek">176</span></div></div>
+<div class="cimke">Csomagolás részletezése</div>
+<div class="savok"><div class="sav s1" style="--v:0.4167" title="szept. 16. – okt. 16.: 250"></div><div class="sav s2" style="--v:0.0317" title="okt. 16. – nov. 13.: 19"></div><div class="sav s3" style="--v:0.0917" title="nov. 13. – dec. 11.: 55"><span class="ertek">55</span></div></div>
+<div class="cimke">Forgalomba hozatali engedély jogosultja</div>
+<div class="savok"><div class="sav s1" style="--v:0.1000" title="szept. 16. – okt. 16.: 60"></div><div class="sav s2" style="--v:0.2933" title="okt. 16. – nov. 13.: 176"></div><div class="sav s3" style="--v:0.0867" title="nov. 13. – dec. 11.: 52"><span class="ertek">52</span></div></div>
+<div class="cimke">Kiadhatóság</div>
+<div class="savok"><div class="sav s1" style="--v:0.0417" title="szept. 16. – okt. 16.: 25"></div><div class="sav s2" style="--v:0.0317" title="okt. 16. – nov. 13.: 19"></div><div class="sav s3" style="--v:0.0267" title="nov. 13. – dec. 11.: 16"><span class="ertek">16</span></div></div>
+<div class="cimke">Törzskönyvezés dátuma</div>
+<div class="savok"><div class="sav s1" style="--v:0.0133" title="szept. 16. – okt. 16.: 8"></div><div class="sav s2 nulla" style="--v:0.0000" title="okt. 16. – nov. 13.: 0"></div><div class="sav s3" style="--v:0.0200" title="nov. 13. – dec. 11.: 12"><span class="ertek">12</span></div></div>
+<div class="cimke">ATC-kód</div>
+<div class="savok"><div class="sav s1" style="--v:0.0150" title="szept. 16. – okt. 16.: 9"></div><div class="sav s2" style="--v:0.0300" title="okt. 16. – nov. 13.: 18"></div><div class="sav s3" style="--v:0.0133" title="nov. 13. – dec. 11.: 8"><span class="ertek">8</span></div></div>
+<div class="cimke">Kiszerelés</div>
+<div class="savok"><div class="sav s1" style="--v:0.0100" title="szept. 16. – okt. 16.: 6"></div><div class="sav s2 nulla" style="--v:0.0000" title="okt. 16. – nov. 13.: 0"></div><div class="sav s3" style="--v:0.0117" title="nov. 13. – dec. 11.: 7"><span class="ertek">7</span></div></div>
+<div class="cimke">Név</div>
+<div class="savok"><div class="sav s1" style="--v:0.0700" title="szept. 16. – okt. 16.: 42"></div><div class="sav s2" style="--v:0.1817" title="okt. 16. – nov. 13.: 109"></div><div class="sav s3" style="--v:0.0033" title="nov. 13. – dec. 11.: 2"><span class="ertek">2</span></div></div>
+<div class="cimke">Kiadhatósági alcsoport</div>
+<div class="savok"><div class="sav s1" style="--v:0.1867" title="szept. 16. – okt. 16.: 112"></div><div class="sav s2" style="--v:0.0167" title="okt. 16. – nov. 13.: 10"></div><div class="sav s3" style="--v:0.0017" title="nov. 13. – dec. 11.: 1"><span class="ertek">1</span></div></div>
+<div class="cimke">Biztonsági elemek</div>
+<div class="savok"><div class="sav s1 nulla" style="--v:0.0000" title="szept. 16. – okt. 16.: 0"></div><div class="sav s2" style="--v:0.0017" title="okt. 16. – nov. 13.: 1"></div><div class="sav s3 nulla" style="--v:0.0000" title="nov. 13. – dec. 11.: 0"><span class="ertek">0</span></div></div>
+<div class="tengely" aria-hidden="true"><span class="tick" style="--p:0.0000">0</span><span class="tick" style="--p:0.1667">100</span><span class="tick" style="--p:0.3333">200</span><span class="tick" style="--p:0.5000">300</span><span class="tick" style="--p:0.6667">400</span><span class="tick" style="--p:0.8333">500</span><span class="tick" style="--p:1.0000">600</span></div>
+<div class="xcim" aria-hidden="true">változott tétel (darab)</div>
+</div>
+</figure>
+<details><summary>Az ábra adatai táblázatban</summary>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Mező</th><th scope="col" class="szam">szept. 16. – okt. 16.</th><th scope="col" class="szam">okt. 16. – nov. 13.</th><th scope="col" class="szam">nov. 13. – dec. 11.</th></tr></thead>
+<tbody><tr><td>Termékhiány-jelző</td><td class="szam" data-cimke="szept. 16. – okt. 16.">407</td><td class="szam" data-cimke="okt. 16. – nov. 13.">393</td><td class="szam" data-cimke="nov. 13. – dec. 11.">513</td></tr><tr><td>Véglegminta-jelző</td><td class="szam" data-cimke="szept. 16. – okt. 16.">132</td><td class="szam" data-cimke="okt. 16. – nov. 13.">112</td><td class="szam" data-cimke="nov. 13. – dec. 11.">291</td></tr><tr><td>Alaki hiba-jelző</td><td class="szam" data-cimke="szept. 16. – okt. 16.">205</td><td class="szam" data-cimke="okt. 16. – nov. 13.">77</td><td class="szam" data-cimke="nov. 13. – dec. 11.">182</td></tr><tr><td>Hatóanyag (INN)</td><td class="szam" data-cimke="szept. 16. – okt. 16.">38</td><td class="szam" data-cimke="okt. 16. – nov. 13.">37</td><td class="szam" data-cimke="nov. 13. – dec. 11.">176</td></tr><tr><td>Csomagolás részletezése</td><td class="szam" data-cimke="szept. 16. – okt. 16.">250</td><td class="szam" data-cimke="okt. 16. – nov. 13.">19</td><td class="szam" data-cimke="nov. 13. – dec. 11.">55</td></tr><tr><td>Forgalomba hozatali engedély jogosultja</td><td class="szam" data-cimke="szept. 16. – okt. 16.">60</td><td class="szam" data-cimke="okt. 16. – nov. 13.">176</td><td class="szam" data-cimke="nov. 13. – dec. 11.">52</td></tr><tr><td>Kiadhatóság</td><td class="szam" data-cimke="szept. 16. – okt. 16.">25</td><td class="szam" data-cimke="okt. 16. – nov. 13.">19</td><td class="szam" data-cimke="nov. 13. – dec. 11.">16</td></tr><tr><td>Törzskönyvezés dátuma</td><td class="szam" data-cimke="szept. 16. – okt. 16.">8</td><td class="szam" data-cimke="okt. 16. – nov. 13.">0</td><td class="szam" data-cimke="nov. 13. – dec. 11.">12</td></tr><tr><td>ATC-kód</td><td class="szam" data-cimke="szept. 16. – okt. 16.">9</td><td class="szam" data-cimke="okt. 16. – nov. 13.">18</td><td class="szam" data-cimke="nov. 13. – dec. 11.">8</td></tr><tr><td>Kiszerelés</td><td class="szam" data-cimke="szept. 16. – okt. 16.">6</td><td class="szam" data-cimke="okt. 16. – nov. 13.">0</td><td class="szam" data-cimke="nov. 13. – dec. 11.">7</td></tr><tr><td>Név</td><td class="szam" data-cimke="szept. 16. – okt. 16.">42</td><td class="szam" data-cimke="okt. 16. – nov. 13.">109</td><td class="szam" data-cimke="nov. 13. – dec. 11.">2</td></tr><tr><td>Kiadhatósági alcsoport</td><td class="szam" data-cimke="szept. 16. – okt. 16.">112</td><td class="szam" data-cimke="okt. 16. – nov. 13.">10</td><td class="szam" data-cimke="nov. 13. – dec. 11.">1</td></tr><tr><td>Biztonsági elemek</td><td class="szam" data-cimke="szept. 16. – okt. 16.">0</td><td class="szam" data-cimke="okt. 16. – nov. 13.">1</td><td class="szam" data-cimke="nov. 13. – dec. 11.">0</td></tr></tbody></table></div></details>
+</section>
+<section aria-labelledby="uj-cim">
+<h2 id="uj-cim">Valódi új hatóanyagok</h2>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Hatóanyag (a lista szerint)</th><th scope="col">Márkanév</th><th scope="col">ATC</th><th scope="col">Forgalomba hozatali engedély jogosultja</th><th scope="col" class="szam">Tétel</th></tr></thead><tbody><tr><td>daraxonrasib</td><td data-cimke="Márkanév">RASONQUE</td><td data-cimke="ATC"><span class="halvany">nincs megadva</span></td><td data-cimke="Forgalomba hozatali engedély jogosultja">Revolution Medicines Netherlands B.V.</td><td class="szam" data-cimke="Tétel">2</td></tr><tr><td>ensartinib dihydrochloride</td><td data-cimke="Márkanév">GEVALKA</td><td data-cimke="ATC">L01ED06</td><td data-cimke="Forgalomba hozatali engedély jogosultja">SFL Pharmaceuticals Deutschland GmbH</td><td class="szam" data-cimke="Tétel">2</td></tr><tr><td>ensitrelvir fumaric acid</td><td data-cimke="Márkanév">ZOKOVEA</td><td data-cimke="ATC">J05AE16</td><td data-cimke="Forgalomba hozatali engedély jogosultja">Shionogi B.V.</td><td class="szam" data-cimke="Tétel">1</td></tr><tr><td>gefurulimab</td><td data-cimke="Márkanév">KLYGEFA</td><td data-cimke="ATC">L04AJ12</td><td data-cimke="Forgalomba hozatali engedély jogosultja"><span class="halvany">nincs megadva</span></td><td class="szam" data-cimke="Tétel">7</td></tr><tr><td>glepaglutide acetate</td><td data-cimke="Márkanév">ZEYDOVIO</td><td data-cimke="ATC">A16AX26</td><td data-cimke="Forgalomba hozatali engedély jogosultja">Zealand Pharma A/S</td><td class="szam" data-cimke="Tétel">1</td></tr><tr><td>icotrokinra hydrochloride<span class="al">a lista hatóanyag-mezője üres; a név az EMA-n közzétett alkalmazási előírásból</span></td><td data-cimke="Márkanév">ICOTYDE</td><td data-cimke="ATC">L04AC28</td><td data-cimke="Forgalomba hozatali engedély jogosultja">Janssen-Cilag International NV</td><td class="szam" data-cimke="Tétel">4</td></tr><tr><td>lerodalcibep</td><td data-cimke="Márkanév">LYROKAUL</td><td data-cimke="ATC">C10AX19</td><td data-cimke="Forgalomba hozatali engedély jogosultja">LIB Therapeutics B.V</td><td class="szam" data-cimke="Tétel">1</td></tr><tr><td>povorcitinib phosphate</td><td data-cimke="Márkanév">POVOFORTAY</td><td data-cimke="ATC"><span class="halvany">nincs megadva</span></td><td data-cimke="Forgalomba hozatali engedély jogosultja">Incyte Biosciences Distribution B.V.</td><td class="szam" data-cimke="Tétel">4</td></tr><tr><td>senaparib</td><td data-cimke="Márkanév">SEPALNA</td><td data-cimke="ATC">L01XK07</td><td data-cimke="Forgalomba hozatali engedély jogosultja">SFL Pharmaceuticals Deutschland GmbH</td><td class="szam" data-cimke="Tétel">1</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="kiv-cim">
+<h2 id="kiv-cim">Hatóanyag-szintű kivonások</h2>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Hatóanyag(ok) (a lista szerint)</th><th scope="col">Márkanév</th><th scope="col">ATC</th><th scope="col" class="szam">Tétel</th><th scope="col">Más készítményben a listán?</th></tr></thead><tbody><tr><td>abacavir + lamivudine + zidovudine</td><td data-cimke="Márkanév">TRIZIVIR</td><td data-cimke="ATC">J05AR04</td><td class="szam" data-cimke="Tétel">3</td><td data-cimke="Más készítményben a listán?">igen</td></tr><tr><td>chelated minerals + electrolits + amino acids</td><td data-cimke="Márkanév">PEDIAVEN G15%</td><td data-cimke="ATC">B05BA10</td><td class="szam" data-cimke="Tétel">1</td><td data-cimke="Más készítményben a listán?">igen</td></tr><tr><td>electrolits + chelated minerals + amino acids</td><td data-cimke="Márkanév">PEDIAVEN START-UP</td><td data-cimke="ATC">B05BA10</td><td class="szam" data-cimke="Tétel">1</td><td data-cimke="Más készítményben a listán?">igen</td></tr><tr><td>macimorelin acetate</td><td data-cimke="Márkanév">GHRYVELIN</td><td data-cimke="ATC">V04CD06</td><td class="szam" data-cimke="Tétel">1</td><td data-cimke="Más készítményben a listán?">nem, eltűnt a listáról</td></tr><tr><td>niflumic acid</td><td data-cimke="Márkanév">DONALGIN</td><td data-cimke="ATC">M01AX02</td><td class="szam" data-cimke="Tétel">1</td><td data-cimke="Más készítményben a listán?">nem, eltűnt a listáról</td></tr><tr><td>sodium oxybate</td><td data-cimke="Márkanév">XYREM</td><td data-cimke="ATC">N07XX04</td><td class="szam" data-cimke="Tétel">1</td><td data-cimke="Más készítményben a listán?">nem, eltűnt a listáról</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="megj-cim">
+<h2 id="megj-cim">Megjegyzések</h2>
+<ol class="megjegyzesek"><li>Tétel: a lista egy sora, azaz egy törzskönyvi szám (TK-szám, például OGYI-T-12345/01 vagy EU/1/26/2063/001). Az összevetés TK-számonként történik; a listán ismétlődő néhány TK-szám egyszer számít.</li><li>Új tétel: a záró állapotban szerepel, a kezdőben nem; kimaradt tétel: fordítva. „Új törzsszámon”: a törzskönyvi szám kiszerelés-sorszám nélküli része korábban nem szerepelt; különben egy meglévő termék új kiszereléséről van szó.</li><li>Változott tétel: mindkét állapotban szerepel, és legalább egy összevetett mezője eltér. A törzskönyvezés dátumát egységes formátumra hozva vetjük össze, mert a lista dátumformátuma 2026 októberében megváltozott.</li><li>Valódi új hatóanyag: a hatóanyag (sónév és írásmód nélkül) a kezdő állapotban egyetlen tételen sem szerepelt. Nem számít ide az új sóforma, az átírt név, a szezonális influenzavakcina új törzse és a már szereplő vakcina-antigén. Hatóanyag-szintű kivonás: egy hatóanyag vagy hatóanyag-kombináció minden tétele kimaradt. A hatóanyagnevek a lista angol INN-alakjai.</li><li>Márkanév: a terméknévből képzett név, hatáserősség és gyógyszerforma nélkül. Az átnevezett márkanevek nem számítanak újnak, illetve eltűntnek (a vizsgált időszakban 1, az előzőben 4).</li><li>Termékhiány: a lista „termékhiánnyal érintett” mezője. A változás az új jelölést és a jelzés megszűnését is tartalmazza.</li><li>Új tétel üres hatóanyag-mezővel: ICOTYDE (4). Ezek a lista adatából hatóanyag szerint nem sorolhatók be. Az ICOTYDE hatóanyaga az EMA-n közzétett alkalmazási előírás szerint az ikotrokinra-hidroklorid, amelyet új hatóanyagként engedélyeztek; ezért a valódi új hatóanyagok között szerepel. <a href="https://www.ema.europa.eu/hu/documents/product-information/icotyde-epar-product-information_hu.pdf">Alkalmazási előírás (EMA, PDF)</a></li><li>Forrás: az OGYI (Országos Gyógyszerészeti Intézet; korábban OGYÉI, illetve NNGYK) nyilvános gyógyszer-adatbázisának letölthető TK-listája, 2026. szeptember 16‑i, október 16‑i, november 13‑i és december 11‑i állapot; saját számítás (Dr.Gábor, Tamás). Az elemzésben szereplő következtetések a szerző szakmai értelmezései.</li></ol>
+</section>
+</main>
+</body>
+</html>

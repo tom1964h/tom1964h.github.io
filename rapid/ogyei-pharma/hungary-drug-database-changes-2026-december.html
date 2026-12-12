@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drug Database Monitor, 11 December 2026</title>
+<link rel="alternate" hreflang="hu" href="ogyi-gyogyszeradatbazis-valtozasok-2026-december.html">
+<style>
+:root { --bg: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --s1: #86b6ef; --s2: #5598e7; --s3: #256abf;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835; --s1: #184f95; --s2: #256abf; --s3: #6da7ec; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835; --s1: #184f95; --s2: #256abf; --s3: #6da7ec; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+.oldal { max-width: 60rem; margin: 0 auto; display: grid; gap: 2rem; padding-block: 1.5rem 2.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.oldal > * { min-width: 0; }
+.nyelv { margin: 0 0 .6rem; font-size: .85rem; }
+.nyelv a { color: var(--fg2); }
+h1 { font-size: 1.4rem; line-height: 1.25; margin: 0; text-wrap: balance; max-width: 64ch; }
+h2 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 .6rem; text-wrap: balance; }
+.alcim { margin: .45rem 0 0; color: var(--fg2); font-size: .95rem; line-height: 1.45; max-width: 75ch; }
+.megj { color: var(--fg2); font-size: .8rem; margin: .6rem 0 0; max-width: 80ch; line-height: 1.5; }
+
+/* táblázatok */
+.tabla-keret { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; vertical-align: baseline; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--grid); }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-weight: 500; color: var(--fg2); font-size: .8rem; border-bottom-color: var(--axis); vertical-align: bottom; }
+tbody th { font-weight: 400; }
+.szam { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+thead th.szam { white-space: normal; }
+td.elo { color: var(--fg2); }
+td.akt { font-weight: 600; }
+.al { display: block; font-size: .74rem; color: var(--fg2); font-weight: 400; white-space: normal; }
+.halvany { color: var(--fg2); }
+.mutatok col.c1 { width: 50%; }
+
+/* ábra: csoportosított vízszintes sávok, időrendben (felül a legrégebbi) */
+.jelm { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .2rem 0 1rem; padding: 0; list-style: none;
+  color: var(--fg2); font-size: .82rem; }
+.jelm li { display: flex; align-items: center; gap: .45rem; }
+.minta { display: inline-block; width: 1rem; height: .65rem; border-radius: 2px; }
+.m1 { background: var(--s1); } .m2 { background: var(--s2); } .m3 { background: var(--s3); }
+.abra { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); column-gap: .9rem; row-gap: .55rem;
+  font-size: .8rem; }
+.cimke { grid-column: 1; align-self: center; text-align: right; color: var(--fg); line-height: 1.25; }
+.savok { grid-column: 2; position: relative; display: grid; gap: 2px; padding: 3px 0; margin-right: 2.6rem;
+  border-left: 1px solid var(--axis);
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--lepes) * 100% - 1px),
+    var(--grid) calc(var(--lepes) * 100% - 1px), var(--grid) calc(var(--lepes) * 100%)); }
+.sav { position: relative; height: .5rem; width: calc(var(--v) * 100%); border-radius: 0 4px 4px 0; }
+.sav.s1 { background: var(--s1); } .sav.s2 { background: var(--s2); } .sav.s3 { background: var(--s3); }
+.sav.nulla { width: 0; }
+.ertek { position: absolute; left: calc(100% + .35rem); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font-variant-numeric: tabular-nums; font-size: .72rem; color: var(--fg); font-weight: 600; }
+.tengely { grid-column: 2; position: relative; height: 1.1rem; margin-right: 2.6rem; color: var(--fg2);
+  font-size: .72rem; font-variant-numeric: tabular-nums; }
+.tick { position: absolute; left: calc(var(--p) * 100%); transform: translateX(-50%); }
+.xcim { grid-column: 2; color: var(--fg2); font-size: .74rem; margin-top: -.2rem; }
+details { margin-top: 1rem; border-top: 1px solid var(--grid); padding-top: .8rem; }
+summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+@media (max-width: 47.5rem) {
+  .abra { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
+  .cimke { grid-column: 1; text-align: left; margin-top: .45rem; }
+  .savok, .tengely, .xcim { grid-column: 1; }
+}
+
+/* értékelés, megjegyzések */
+.ertekeles { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; line-height: 1.5; max-width: 75ch; }
+.megjegyzesek a { color: var(--fg2); }
+.megjegyzesek { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; color: var(--fg2); font-size: .8rem;
+  line-height: 1.5; max-width: 80ch; }
+@media (max-width: 36rem) {
+  h1 { font-size: 1.2rem; }
+  .lista thead { display: none; }
+  .lista tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; padding: .55rem 0;
+    border-bottom: 1px solid var(--grid); }
+  .lista td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  .lista td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .lista td[data-cimke]::before { content: attr(data-cimke); display: block; color: var(--fg2); font-size: .72rem;
+    font-weight: 400; }
+}
+</style>
+<style id="rapid-fejlec-stilus">
+html { scroll-padding-top: 4.5rem; }
+.rapid-fejlec { position: -webkit-sticky; position: sticky; top: 0; z-index: 1000; box-sizing: border-box;
+  background: Navy; color: #fff; font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  padding: .45rem max(.75rem, env(safe-area-inset-left)); margin: 0 0 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.rapid-fejlec nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: 15px; line-height: 1.4; }
+.rapid-fejlec a { color: orange; text-decoration: none; }
+.rapid-fejlec a:hover, .rapid-fejlec a:focus-visible { color: #ffd27a; text-decoration: underline; }
+.rapid-fejlec .rcim { font-size: 14px; line-height: 1.35; color: #e3e6ff; margin-top: .15rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rapid-fejlec h1.rcim { font-size: 1.25rem; font-weight: bold; color: #fff; margin: 0 0 .15rem 0; white-space: normal; }
+@media print { .rapid-fejlec { position: static; box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="rapid-fejlec"><nav><a href="../">← Rapid analyses</a><a href="../../">Home</a><a href="ogyi-gyogyszeradatbazis-valtozasok-2026-december.html" hreflang="hu">Magyar</a></nav><div class="rcim" title="Drug Database Monitor, 11 December 2026">Drug Database Monitor, 11 December 2026</div></header>
+<main class="oldal">
+<header>
+<p class="nyelv"><a href="ogyi-gyogyszeradatbazis-valtozasok-2026-december.html" hreflang="hu" lang="hu">Magyar</a></p>
+<h1>On 11 December 2026 the OGYI medicinal product database listed 41,686 records: 237 new records appeared and 292 dropped out in four weeks</h1>
+<p class="alcim">Record-level changes in the public medicinal product database (MA list) of OGYI, 13 Nov – 11 Dec 2026, compared with the previous period</p>
+</header>
+<section aria-labelledby="fo-cim">
+<h2 id="fo-cim">Key figures</h2>
+<div class="tabla-keret"><table class="mutatok">
+<colgroup><col class="c1"><col><col></colgroup>
+<thead><tr><th scope="col">Indicator</th><th scope="col" class="szam">13 Nov – 11 Dec</th><th scope="col" class="szam">16 Oct – 13 Nov</th></tr></thead>
+<tbody><tr><th scope="row">Records at end of period</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">41,686</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">41,741</td></tr><tr><th scope="row">New records</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">237<span class="al">206 under a new MA number, 31 new pack sizes</span></td><td class="szam elo" data-cimke="16 Oct – 13 Nov">229<span class="al">186 under a new MA number, 43 new pack sizes</span></td></tr><tr><th scope="row">Removed records</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">292<span class="al">239 whole MA numbers, 53 single packs</span></td><td class="szam elo" data-cimke="16 Oct – 13 Nov">166<span class="al">147 whole MA numbers, 19 single packs</span></td></tr><tr><th scope="row">Net change</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">−55</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">+63</td></tr><tr><th scope="row">Changed records (among those listed at both dates)</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">1,275</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">951</td></tr><tr><th scope="row">Genuinely new active substances</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">9<span class="al">of which 1 with an empty active-substance field</span></td><td class="szam elo" data-cimke="16 Oct – 13 Nov">1</td></tr><tr><th scope="row">Genuinely new combinations</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">0</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">1</td></tr><tr><th scope="row">Active-substance withdrawals</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">6</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">6</td></tr><tr><th scope="row">New brand names</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">38</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">27</td></tr><tr><th scope="row">Brand names no longer listed</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">40</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">22</td></tr><tr><th scope="row">Records flagged as in shortage at end of period</th><td class="szam akt" data-cimke="13 Nov – 11 Dec">4,419</td><td class="szam elo" data-cimke="16 Oct – 13 Nov">4,259</td></tr></tbody>
+</table></div>
+<p class="megj">The previous period compares the lists of 16 October and 13 November (four weeks).</p>
+</section>
+<section aria-labelledby="ert-cim">
+<h2 id="ert-cim">Assessment</h2>
+<ul class="ertekeles"><li>In four weeks 237 new records appeared and 292 dropped out; the net change in the number of records was −55 (+63 in the previous period).</li><li>Most new records belonged to RUXOLITINIB ZENTIVA (40), EDOXABAN STADA ARZNEIMITTEL (38) and DIWLEIZ (21). Of the removed records, 239 disappeared together with their whole MA number; most removed records belonged to ESCITALOPRAM GRINDEKS (36), SITAGLIPTIN TEVA (27) and CLOZAPINE STADA (22).</li><li>Of the records listed at both dates, 1,275 changed. Most changes concerned the shortage flag (513 records: 363 newly flagged, 150 flags removed); the number of records flagged as in shortage went from 4,259 to 4,419.</li><li>The active-substance field changed on 176 records, mostly as data maintenance: a salt name was added or dropped in 104 cases, only case, spacing or order changed in 25, and 47 were other rewrites (spelling, nomenclature).</li><li>9 genuinely new active substances appeared (of which 1, the active substance of ICOTYDE, was listed with an empty active-substance field), and no new combination. There were 6 active-substance withdrawals; 3 of these substances (macimorelin acetate, niflumic acid and sodium oxybate) are now gone from the list entirely.</li></ul>
+</section>
+<section aria-labelledby="abra-cim">
+<h2 id="abra-cim">Which fields changed?</h2>
+<p class="alcim" style="margin-top:0">Number of changed records by field, among records listed at both dates, in three consecutive periods</p>
+<figure style="margin:0">
+<ul class="jelm"><li><span class="minta m1" aria-hidden="true"></span>16 Sep – 16 Oct</li><li><span class="minta m2" aria-hidden="true"></span>16 Oct – 13 Nov</li><li><span class="minta m3" aria-hidden="true"></span>13 Nov – 11 Dec</li></ul>
+<div class="abra" role="img" aria-label="Grouped bar chart. Number of changed records by field, among records listed at both dates, in three consecutive periods (16 Sep – 16 Oct, 16 Oct – 13 Nov, 13 Nov – 11 Dec): Shortage flag 407, 393, 513; Final-sample flag 132, 112, 291; Formal-defect flag 205, 77, 182; Active substance (INN) 38, 37, 176; Pack description 250, 19, 55; MA holder 60, 176, 52; Legal status of supply 25, 19, 16; MA date 8, 0, 12; ATC code 9, 18, 8; Pack size 6, 0, 7; Product name 42, 109, 2; Supply subcategory 112, 10, 1; Safety features 0, 1, 0. All values are also in the table." style="--lepes:0.166667">
+<div class="cimke">Shortage flag</div>
+<div class="savok"><div class="sav s1" style="--v:0.6783" title="16 Sep – 16 Oct: 407"></div><div class="sav s2" style="--v:0.6550" title="16 Oct – 13 Nov: 393"></div><div class="sav s3" style="--v:0.8550" title="13 Nov – 11 Dec: 513"><span class="ertek">513</span></div></div>
+<div class="cimke">Final-sample flag</div>
+<div class="savok"><div class="sav s1" style="--v:0.2200" title="16 Sep – 16 Oct: 132"></div><div class="sav s2" style="--v:0.1867" title="16 Oct – 13 Nov: 112"></div><div class="sav s3" style="--v:0.4850" title="13 Nov – 11 Dec: 291"><span class="ertek">291</span></div></div>
+<div class="cimke">Formal-defect flag</div>
+<div class="savok"><div class="sav s1" style="--v:0.3417" title="16 Sep – 16 Oct: 205"></div><div class="sav s2" style="--v:0.1283" title="16 Oct – 13 Nov: 77"></div><div class="sav s3" style="--v:0.3033" title="13 Nov – 11 Dec: 182"><span class="ertek">182</span></div></div>
+<div class="cimke">Active substance (INN)</div>
+<div class="savok"><div class="sav s1" style="--v:0.0633" title="16 Sep – 16 Oct: 38"></div><div class="sav s2" style="--v:0.0617" title="16 Oct – 13 Nov: 37"></div><div class="sav s3" style="--v:0.2933" title="13 Nov – 11 Dec: 176"><span class="ertek">176</span></div></div>
+<div class="cimke">Pack description</div>
+<div class="savok"><div class="sav s1" style="--v:0.4167" title="16 Sep – 16 Oct: 250"></div><div class="sav s2" style="--v:0.0317" title="16 Oct – 13 Nov: 19"></div><div class="sav s3" style="--v:0.0917" title="13 Nov – 11 Dec: 55"><span class="ertek">55</span></div></div>
+<div class="cimke">MA holder</div>
+<div class="savok"><div class="sav s1" style="--v:0.1000" title="16 Sep – 16 Oct: 60"></div><div class="sav s2" style="--v:0.2933" title="16 Oct – 13 Nov: 176"></div><div class="sav s3" style="--v:0.0867" title="13 Nov – 11 Dec: 52"><span class="ertek">52</span></div></div>
+<div class="cimke">Legal status of supply</div>
+<div class="savok"><div class="sav s1" style="--v:0.0417" title="16 Sep – 16 Oct: 25"></div><div class="sav s2" style="--v:0.0317" title="16 Oct – 13 Nov: 19"></div><div class="sav s3" style="--v:0.0267" title="13 Nov – 11 Dec: 16"><span class="ertek">16</span></div></div>
+<div class="cimke">MA date</div>
+<div class="savok"><div class="sav s1" style="--v:0.0133" title="16 Sep – 16 Oct: 8"></div><div class="sav s2 nulla" style="--v:0.0000" title="16 Oct – 13 Nov: 0"></div><div class="sav s3" style="--v:0.0200" title="13 Nov – 11 Dec: 12"><span class="ertek">12</span></div></div>
+<div class="cimke">ATC code</div>
+<div class="savok"><div class="sav s1" style="--v:0.0150" title="16 Sep – 16 Oct: 9"></div><div class="sav s2" style="--v:0.0300" title="16 Oct – 13 Nov: 18"></div><div class="sav s3" style="--v:0.0133" title="13 Nov – 11 Dec: 8"><span class="ertek">8</span></div></div>
+<div class="cimke">Pack size</div>
+<div class="savok"><div class="sav s1" style="--v:0.0100" title="16 Sep – 16 Oct: 6"></div><div class="sav s2 nulla" style="--v:0.0000" title="16 Oct – 13 Nov: 0"></div><div class="sav s3" style="--v:0.0117" title="13 Nov – 11 Dec: 7"><span class="ertek">7</span></div></div>
+<div class="cimke">Product name</div>
+<div class="savok"><div class="sav s1" style="--v:0.0700" title="16 Sep – 16 Oct: 42"></div><div class="sav s2" style="--v:0.1817" title="16 Oct – 13 Nov: 109"></div><div class="sav s3" style="--v:0.0033" title="13 Nov – 11 Dec: 2"><span class="ertek">2</span></div></div>
+<div class="cimke">Supply subcategory</div>
+<div class="savok"><div class="sav s1" style="--v:0.1867" title="16 Sep – 16 Oct: 112"></div><div class="sav s2" style="--v:0.0167" title="16 Oct – 13 Nov: 10"></div><div class="sav s3" style="--v:0.0017" title="13 Nov – 11 Dec: 1"><span class="ertek">1</span></div></div>
+<div class="cimke">Safety features</div>
+<div class="savok"><div class="sav s1 nulla" style="--v:0.0000" title="16 Sep – 16 Oct: 0"></div><div class="sav s2" style="--v:0.0017" title="16 Oct – 13 Nov: 1"></div><div class="sav s3 nulla" style="--v:0.0000" title="13 Nov – 11 Dec: 0"><span class="ertek">0</span></div></div>
+<div class="tengely" aria-hidden="true"><span class="tick" style="--p:0.0000">0</span><span class="tick" style="--p:0.1667">100</span><span class="tick" style="--p:0.3333">200</span><span class="tick" style="--p:0.5000">300</span><span class="tick" style="--p:0.6667">400</span><span class="tick" style="--p:0.8333">500</span><span class="tick" style="--p:1.0000">600</span></div>
+<div class="xcim" aria-hidden="true">changed records</div>
+</div>
+</figure>
+<details><summary>Chart data as a table</summary>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Field</th><th scope="col" class="szam">16 Sep – 16 Oct</th><th scope="col" class="szam">16 Oct – 13 Nov</th><th scope="col" class="szam">13 Nov – 11 Dec</th></tr></thead>
+<tbody><tr><td>Shortage flag</td><td class="szam" data-cimke="16 Sep – 16 Oct">407</td><td class="szam" data-cimke="16 Oct – 13 Nov">393</td><td class="szam" data-cimke="13 Nov – 11 Dec">513</td></tr><tr><td>Final-sample flag</td><td class="szam" data-cimke="16 Sep – 16 Oct">132</td><td class="szam" data-cimke="16 Oct – 13 Nov">112</td><td class="szam" data-cimke="13 Nov – 11 Dec">291</td></tr><tr><td>Formal-defect flag</td><td class="szam" data-cimke="16 Sep – 16 Oct">205</td><td class="szam" data-cimke="16 Oct – 13 Nov">77</td><td class="szam" data-cimke="13 Nov – 11 Dec">182</td></tr><tr><td>Active substance (INN)</td><td class="szam" data-cimke="16 Sep – 16 Oct">38</td><td class="szam" data-cimke="16 Oct – 13 Nov">37</td><td class="szam" data-cimke="13 Nov – 11 Dec">176</td></tr><tr><td>Pack description</td><td class="szam" data-cimke="16 Sep – 16 Oct">250</td><td class="szam" data-cimke="16 Oct – 13 Nov">19</td><td class="szam" data-cimke="13 Nov – 11 Dec">55</td></tr><tr><td>MA holder</td><td class="szam" data-cimke="16 Sep – 16 Oct">60</td><td class="szam" data-cimke="16 Oct – 13 Nov">176</td><td class="szam" data-cimke="13 Nov – 11 Dec">52</td></tr><tr><td>Legal status of supply</td><td class="szam" data-cimke="16 Sep – 16 Oct">25</td><td class="szam" data-cimke="16 Oct – 13 Nov">19</td><td class="szam" data-cimke="13 Nov – 11 Dec">16</td></tr><tr><td>MA date</td><td class="szam" data-cimke="16 Sep – 16 Oct">8</td><td class="szam" data-cimke="16 Oct – 13 Nov">0</td><td class="szam" data-cimke="13 Nov – 11 Dec">12</td></tr><tr><td>ATC code</td><td class="szam" data-cimke="16 Sep – 16 Oct">9</td><td class="szam" data-cimke="16 Oct – 13 Nov">18</td><td class="szam" data-cimke="13 Nov – 11 Dec">8</td></tr><tr><td>Pack size</td><td class="szam" data-cimke="16 Sep – 16 Oct">6</td><td class="szam" data-cimke="16 Oct – 13 Nov">0</td><td class="szam" data-cimke="13 Nov – 11 Dec">7</td></tr><tr><td>Product name</td><td class="szam" data-cimke="16 Sep – 16 Oct">42</td><td class="szam" data-cimke="16 Oct – 13 Nov">109</td><td class="szam" data-cimke="13 Nov – 11 Dec">2</td></tr><tr><td>Supply subcategory</td><td class="szam" data-cimke="16 Sep – 16 Oct">112</td><td class="szam" data-cimke="16 Oct – 13 Nov">10</td><td class="szam" data-cimke="13 Nov – 11 Dec">1</td></tr><tr><td>Safety features</td><td class="szam" data-cimke="16 Sep – 16 Oct">0</td><td class="szam" data-cimke="16 Oct – 13 Nov">1</td><td class="szam" data-cimke="13 Nov – 11 Dec">0</td></tr></tbody></table></div></details>
+</section>
+<section aria-labelledby="uj-cim">
+<h2 id="uj-cim">Genuinely new active substances</h2>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Active substance (as listed)</th><th scope="col">Brand</th><th scope="col">ATC</th><th scope="col">MA holder</th><th scope="col" class="szam">Records</th></tr></thead><tbody><tr><td>daraxonrasib</td><td data-cimke="Brand">RASONQUE</td><td data-cimke="ATC"><span class="halvany">not given</span></td><td data-cimke="MA holder">Revolution Medicines Netherlands B.V.</td><td class="szam" data-cimke="Records">2</td></tr><tr><td>ensartinib dihydrochloride</td><td data-cimke="Brand">GEVALKA</td><td data-cimke="ATC">L01ED06</td><td data-cimke="MA holder">SFL Pharmaceuticals Deutschland GmbH</td><td class="szam" data-cimke="Records">2</td></tr><tr><td>ensitrelvir fumaric acid</td><td data-cimke="Brand">ZOKOVEA</td><td data-cimke="ATC">J05AE16</td><td data-cimke="MA holder">Shionogi B.V.</td><td class="szam" data-cimke="Records">1</td></tr><tr><td>gefurulimab</td><td data-cimke="Brand">KLYGEFA</td><td data-cimke="ATC">L04AJ12</td><td data-cimke="MA holder"><span class="halvany">not given</span></td><td class="szam" data-cimke="Records">7</td></tr><tr><td>glepaglutide acetate</td><td data-cimke="Brand">ZEYDOVIO</td><td data-cimke="ATC">A16AX26</td><td data-cimke="MA holder">Zealand Pharma A/S</td><td class="szam" data-cimke="Records">1</td></tr><tr><td>icotrokinra hydrochloride<span class="al">empty in the list; name from the EMA product information</span></td><td data-cimke="Brand">ICOTYDE</td><td data-cimke="ATC">L04AC28</td><td data-cimke="MA holder">Janssen-Cilag International NV</td><td class="szam" data-cimke="Records">4</td></tr><tr><td>lerodalcibep</td><td data-cimke="Brand">LYROKAUL</td><td data-cimke="ATC">C10AX19</td><td data-cimke="MA holder">LIB Therapeutics B.V</td><td class="szam" data-cimke="Records">1</td></tr><tr><td>povorcitinib phosphate</td><td data-cimke="Brand">POVOFORTAY</td><td data-cimke="ATC"><span class="halvany">not given</span></td><td data-cimke="MA holder">Incyte Biosciences Distribution B.V.</td><td class="szam" data-cimke="Records">4</td></tr><tr><td>senaparib</td><td data-cimke="Brand">SEPALNA</td><td data-cimke="ATC">L01XK07</td><td data-cimke="MA holder">SFL Pharmaceuticals Deutschland GmbH</td><td class="szam" data-cimke="Records">1</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="kiv-cim">
+<h2 id="kiv-cim">Active-substance withdrawals</h2>
+<div class="tabla-keret"><table class="lista"><thead><tr><th scope="col">Active substance(s) (as listed)</th><th scope="col">Brand</th><th scope="col">ATC</th><th scope="col" class="szam">Records</th><th scope="col">Still listed in another product?</th></tr></thead><tbody><tr><td>abacavir + lamivudine + zidovudine</td><td data-cimke="Brand">TRIZIVIR</td><td data-cimke="ATC">J05AR04</td><td class="szam" data-cimke="Records">3</td><td data-cimke="Still listed in another product?">yes</td></tr><tr><td>chelated minerals + electrolits + amino acids</td><td data-cimke="Brand">PEDIAVEN G15%</td><td data-cimke="ATC">B05BA10</td><td class="szam" data-cimke="Records">1</td><td data-cimke="Still listed in another product?">yes</td></tr><tr><td>electrolits + chelated minerals + amino acids</td><td data-cimke="Brand">PEDIAVEN START-UP</td><td data-cimke="ATC">B05BA10</td><td class="szam" data-cimke="Records">1</td><td data-cimke="Still listed in another product?">yes</td></tr><tr><td>macimorelin acetate</td><td data-cimke="Brand">GHRYVELIN</td><td data-cimke="ATC">V04CD06</td><td class="szam" data-cimke="Records">1</td><td data-cimke="Still listed in another product?">no, gone from the list</td></tr><tr><td>niflumic acid</td><td data-cimke="Brand">DONALGIN</td><td data-cimke="ATC">M01AX02</td><td class="szam" data-cimke="Records">1</td><td data-cimke="Still listed in another product?">no, gone from the list</td></tr><tr><td>sodium oxybate</td><td data-cimke="Brand">XYREM</td><td data-cimke="ATC">N07XX04</td><td class="szam" data-cimke="Records">1</td><td data-cimke="Still listed in another product?">no, gone from the list</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="megj-cim">
+<h2 id="megj-cim">Notes</h2>
+<ol class="megjegyzesek"><li>Record: one row of the list, i.e. one marketing authorisation (MA) number at pack level (TK number, e.g. OGYI-T-12345/01 or EU/1/26/2063/001). Lists are compared by TK number; the few TK numbers that appear twice count once.</li><li>New record: listed at the closing date but not at the opening date; removed record: the reverse. “Under a new MA number”: the part of the number without the pack suffix was not listed before; otherwise it is a new pack size of an existing product.</li><li>Changed record: listed at both dates with at least one compared field different. The MA date is compared after normalisation, because the date format of the list changed in October 2026.</li><li>Genuinely new active substance: the substance (ignoring salt name and spelling) was not on any record at the opening date. New salt forms, renamed entries, new seasonal influenza strains and vaccine antigens already listed do not count. Active-substance withdrawal: every record of a substance or combination was removed. Substance names are the English INN forms used in the list.</li><li>Brand name: derived from the product name without strength and pharmaceutical form. Renamed brands do not count as new or as no longer listed (1 in the period under review, 4 in the previous one).</li><li>Shortage: the “affected by shortage” field of the list. Changes include both new flags and removed flags.</li><li>New records with an empty active-substance field: ICOTYDE (4). These cannot be classified by substance from the list data. According to the EMA product information, the active substance of ICOTYDE is icotrokinra hydrochloride, authorised as a new active substance; it is therefore counted among the genuinely new active substances. <a href="https://www.ema.europa.eu/hu/documents/product-information/icotyde-epar-product-information_hu.pdf">Product information (EMA, PDF; Hungarian)</a></li><li>Source: downloadable MA list of the public medicinal product database of OGYI (National Institute of Pharmacy; formerly OGYÉI, then NNGYK), lists of 16 September, 16 October, 13 November and 11 December 2026; own calculations (Dr.Gábor, Tamás). The conclusions in this analysis are the author’s professional interpretations.</li></ol>
+</section>
+</main>
+</body>
+</html>

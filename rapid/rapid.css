@@ -1,0 +1,89 @@
+/* Rapid elemzések – az al-index és a Wordből készült oldalak közös stílusa.
+   A főoldal színvilágát követi (Navy fejléc, narancs linkek), rem-alapú és reszponzív.
+   A görgetéskor is látható fejléc (.rapid-fejlec) stílusa az oldalakba ágyazva érkezik. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  color: #111;
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 max(0.75rem, env(safe-area-inset-right)) 1.5rem max(0.75rem, env(safe-area-inset-left));
+  overflow-wrap: break-word;
+}
+
+a { color: #c25e00; }
+a:hover { color: Navy; }
+
+/* ---------- al-index */
+.rhead {
+  background: #eef0f8;
+  border-left: 4px solid Navy;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+.rhead p { margin: 0.25rem 0; font-size: 0.95rem; }
+
+.rgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.rcard {
+  border: 1px solid #c8c6c6;
+  border-top: 4px solid Navy;
+  padding: 0 0.75rem 0.5rem;
+}
+.rcard h3 {
+  font-size: 1.05rem;
+  background: rgb(200, 198, 198);
+  margin: 0 -0.75rem 0.5rem;
+  padding: 0.4rem 0.75rem;
+}
+.rcard h3 span { font-weight: normal; font-size: 0.9rem; }
+.rcard p { margin: 0.35rem 0; }
+.rcard .rtitle { font-weight: bold; }
+.rcard .rtitle[lang="en"] { font-weight: normal; font-style: italic; }
+.rcard .links { font-size: 1.1rem; }
+.rcard .links a { display: inline-block; padding: 0.15rem 0; }   /* nagyobb érintési felület */
+.rcard .meta { color: #555; font-size: 0.85rem; }
+.rcard .preview { background: #fff3a0; color: #5a4a00; font-weight: bold; font-size: 0.85rem; padding: 0.2rem 0.4rem; }
+
+/* ---------- Wordből konvertált elemzés */
+.rapid-doc h1.title { color: Navy; font-size: 1.7rem; line-height: 1.25; margin: 0.5rem 0; }
+.rapid-doc .subtitle { color: #444; font-size: 1.1rem; }
+.rapid-doc h2 { color: Navy; font-size: 1.3rem; line-height: 1.3; margin-top: 2rem; border-bottom: 1px solid #ccd; }
+.rapid-doc h3 { color: Navy; font-size: 1.1rem; }
+.rapid-doc ul, .rapid-doc ol { padding-left: 1.4rem; }
+.rapid-doc img { max-width: 100%; height: auto; display: block; margin: 1rem auto 0.25rem; }
+.rapid-doc .caption { color: #444; font-size: 0.9rem; font-style: italic; margin-top: 0.25rem; }
+.rapid-doc table {
+  display: block;            /* széles táblázat: vízszintes görgetés a tördelés helyett */
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.rapid-doc td, .rapid-doc th { border: 1px solid #ccc; padding: 0.2rem 0.5rem; }
+
+.rapid-foot {
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #ccc;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* ---------- keskeny kijelző (telefon) */
+@media (max-width: 36rem) {
+  body { font-size: 1rem; }
+  .rapid-doc h1.title { font-size: 1.35rem; }
+  .rapid-doc h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+  .rapid-doc h3 { font-size: 1.05rem; }
+  .rhead { padding: 0.5rem 0.75rem; }
+}
