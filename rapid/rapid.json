@@ -27,8 +27,8 @@
   "neak-gyogyszer": {
     "period": "202608",
     "files": {
-      "hu": "tamogatott-gyogyszerforgalom-2026-augusztus.html",
-      "en": "hungarian-pharmaceutical-market-august-2026.html"
+      "hu": "reszletes-elemzes-2026-augusztus.html",
+      "en": "detailed-analysis-2026-august.html"
     },
     "title": {
       "hu": "Támogatott gyógyszerforgalom 2026 augusztus: 63,6 milliárd Ft – elemzés",
@@ -62,6 +62,15 @@
         "files": {
           "hu": "tamogatott-gyogyszerforgalom-2026-augusztus.html",
           "en": "hungarian-pharmaceutical-market-august-2026.html"
+        },
+        "source_sha256": "144e87c4f4136e877f2f47f348220095c29f19b361f22f049d8a4732dbc5a815"
+      },
+      {
+        "period": "202608",
+        "published": "2026-12-13",
+        "files": {
+          "hu": "reszletes-elemzes-2026-augusztus.html",
+          "en": "detailed-analysis-2026-august.html"
         },
         "source_sha256": "144e87c4f4136e877f2f47f348220095c29f19b361f22f049d8a4732dbc5a815"
       }
