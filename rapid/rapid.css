@@ -52,6 +52,8 @@ a:hover { color: Navy; }
 .rcard .links { font-size: 1.1rem; }
 .rcard .links a { display: inline-block; padding: 0.15rem 0; }   /* nagyobb érintési felület */
 .rcard .meta { color: #555; font-size: 0.85rem; }
+.rcard .rdesc { font-size: 0.9rem; color: #333; border-left: 3px solid orange; padding-left: 0.5rem; }
+.rcard .rdesc[lang="en"] { font-style: italic; }
 .rcard .preview { background: #fff3a0; color: #5a4a00; font-weight: bold; font-size: 0.85rem; padding: 0.2rem 0.4rem; }
 
 /* ---------- Wordből konvertált elemzés */
