@@ -77,9 +77,9 @@
       "hu": "Támogatott gyógyászatisegédeszköz-forgalom 2026 október: 9,3 milliárd Ft – elemzés",
       "en": "October 2026 Hungarian Reimbursed Medical Aids Review: HUF 9.3 Billion"
     },
-    "source_sha256": "ad4b4e4875b832f90a732bd0b75c6805285ec23169ffb280134faa74f8448df0",
-    "prepared": "2026-12-12",
-    "published": "2026-12-12",
+    "source_sha256": "ed029f34372f16356507994602fcedd044fd1f115c8dfdb5e66755fdd84cdff5",
+    "prepared": "2026-12-13",
+    "published": "2026-12-13",
     "history": [
       {
         "period": "202610",
@@ -89,6 +89,15 @@
           "en": "hungary-medical-aids-reimbursement-2026-october.html"
         },
         "source_sha256": "ad4b4e4875b832f90a732bd0b75c6805285ec23169ffb280134faa74f8448df0"
+      },
+      {
+        "period": "202610",
+        "published": "2026-12-13",
+        "files": {
+          "hu": "gyogyaszati-segedeszkoz-forgalom-2026-oktober.html",
+          "en": "hungary-medical-aids-reimbursement-2026-october.html"
+        },
+        "source_sha256": "ed029f34372f16356507994602fcedd044fd1f115c8dfdb5e66755fdd84cdff5"
       }
     ]
   }
