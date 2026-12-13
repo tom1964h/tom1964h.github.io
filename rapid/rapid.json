@@ -70,8 +70,8 @@
   "neak-gyse": {
     "period": "202610",
     "files": {
-      "hu": "gyogyaszati-segedeszkoz-forgalom-2026-oktober.html",
-      "en": "hungary-medical-aids-reimbursement-2026-october.html"
+      "hu": "reszletes-adatok-forgalom-elemzes-2026-oktober.html",
+      "en": "detailed-data-sales-analysis-2026-october.html"
     },
     "title": {
       "hu": "Támogatott gyógyászatisegédeszköz-forgalom 2026 október: 9,3 milliárd Ft – elemzés",
@@ -96,6 +96,15 @@
         "files": {
           "hu": "gyogyaszati-segedeszkoz-forgalom-2026-oktober.html",
           "en": "hungary-medical-aids-reimbursement-2026-october.html"
+        },
+        "source_sha256": "ed029f34372f16356507994602fcedd044fd1f115c8dfdb5e66755fdd84cdff5"
+      },
+      {
+        "period": "202610",
+        "published": "2026-12-13",
+        "files": {
+          "hu": "reszletes-adatok-forgalom-elemzes-2026-oktober.html",
+          "en": "detailed-data-sales-analysis-2026-october.html"
         },
         "source_sha256": "ed029f34372f16356507994602fcedd044fd1f115c8dfdb5e66755fdd84cdff5"
       }
