@@ -34,9 +34,9 @@
       "hu": "Támogatott gyógyszerforgalom 2026 augusztus: 63,6 milliárd Ft – elemzés",
       "en": "August 2026 Hungarian Pharmaceutical Market Review: HUF 63.6 Billion"
     },
-    "source_sha256": "c10173aa91d21d2e0d1a871972edcc37626c473a9d9364066aeae234e23ece77",
-    "prepared": "2026-12-12",
-    "published": "2026-12-12",
+    "source_sha256": "491c93bac090c4f018aa14b5d08b450862867504a361c6f57bfcc3536b1cdd99",
+    "prepared": "2026-12-13",
+    "published": "2026-12-13",
     "history": [
       {
         "period": "202608",
@@ -46,6 +46,15 @@
           "en": "hungarian-pharmaceutical-market-august-2026.html"
         },
         "source_sha256": "c10173aa91d21d2e0d1a871972edcc37626c473a9d9364066aeae234e23ece77"
+      },
+      {
+        "period": "202608",
+        "published": "2026-12-13",
+        "files": {
+          "hu": "tamogatott-gyogyszerforgalom-2026-augusztus.html",
+          "en": "hungarian-pharmaceutical-market-august-2026.html"
+        },
+        "source_sha256": "491c93bac090c4f018aa14b5d08b450862867504a361c6f57bfcc3536b1cdd99"
       }
     ]
   },
