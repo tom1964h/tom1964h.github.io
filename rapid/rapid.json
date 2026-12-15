@@ -7,9 +7,9 @@
     },
     "title": {
       "hu": "OGYI gyógyszeradatbázis – részletes adattáblák, 2026. december",
-      "en": "Drug Database Monitor, 11 December 2026"
+      "en": "OGYI Drug Database – Detailed Data Tables, December 2026"
     },
-    "source_sha256": "89fadda80156649345d0d1daeecd684b719ba5542958655806b7a84a90417789",
+    "source_sha256": "31d49250a8c4c0ebd72ea4cd8ff0de1ec3003fcef7de4b60284c9206ea60bcb2",
     "prepared": "2026-12-15",
     "published": "2026-12-15",
     "history": [
@@ -39,6 +39,15 @@
           "en": "detailed-analysis-2026-december.html"
         },
         "source_sha256": "89fadda80156649345d0d1daeecd684b719ba5542958655806b7a84a90417789"
+      },
+      {
+        "period": "2026-12-11",
+        "published": "2026-12-15",
+        "files": {
+          "hu": "reszletes-elemzes-2026-december.html",
+          "en": "detailed-analysis-2026-december.html"
+        },
+        "source_sha256": "31d49250a8c4c0ebd72ea4cd8ff0de1ec3003fcef7de4b60284c9206ea60bcb2"
       }
     ]
   },
