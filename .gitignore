@@ -1,3 +1,6 @@
 # helyi publikáló eszközök: nem kerülnek a nyilvános oldalra
 src/
 rapid/.staging-*/
+# belső munkautasítás és helyi beállítás
+CLAUDE.md
+.claude/
