@@ -83,18 +83,18 @@
     }
   },
   "neak-gyogyszer": {
-    "period": "202608",
+    "period": "202609",
     "files": {
-      "hu": "reszletes-elemzes-2026-augusztus.html",
-      "en": "detailed-analysis-2026-august.html"
+      "hu": "reszletes-elemzes-2026-szeptember.html",
+      "en": "detailed-analysis-2026-september.html"
     },
     "title": {
-      "hu": "Támogatott gyógyszerforgalom 2026 augusztus: 63,6 milliárd Ft – elemzés",
-      "en": "August 2026 Hungarian Pharmaceutical Market Review: HUF 63.6 Billion"
+      "hu": "Támogatott gyógyszerforgalom – részletes adatok, 2026. szeptember",
+      "en": "Hungary Reimbursed Drug Sales – Detailed Data, September 2026"
     },
-    "source_sha256": "144e87c4f4136e877f2f47f348220095c29f19b361f22f049d8a4732dbc5a815",
-    "prepared": "2026-12-13",
-    "published": "2026-12-13",
+    "source_sha256": "8d76e6f16221b2d867ed0d87973534f40bb03a628c890c5d2c4ac32d31387327",
+    "prepared": "2026-12-19",
+    "published": "2026-12-19",
     "history": [
       {
         "period": "202608",
@@ -131,8 +131,25 @@
           "en": "detailed-analysis-2026-august.html"
         },
         "source_sha256": "144e87c4f4136e877f2f47f348220095c29f19b361f22f049d8a4732dbc5a815"
+      },
+      {
+        "period": "202609",
+        "published": "2026-12-19",
+        "files": {
+          "hu": "reszletes-elemzes-2026-szeptember.html",
+          "en": "detailed-analysis-2026-september.html"
+        },
+        "source_sha256": "8d76e6f16221b2d867ed0d87973534f40bb03a628c890c5d2c4ac32d31387327"
       }
-    ]
+    ],
+    "redirects": {
+      "hu": [
+        "reszletes-elemzes-2026-augusztus.html"
+      ],
+      "en": [
+        "detailed-analysis-2026-august.html"
+      ]
+    }
   },
   "neak-gyse": {
     "period": "202610",
