@@ -140,6 +140,15 @@
           "en": "detailed-analysis-2026-september.html"
         },
         "source_sha256": "8d76e6f16221b2d867ed0d87973534f40bb03a628c890c5d2c4ac32d31387327"
+      },
+      {
+        "period": "202609",
+        "published": "2026-12-19",
+        "files": {
+          "hu": "reszletes-elemzes-2026-szeptember.html",
+          "en": "detailed-analysis-2026-september.html"
+        },
+        "source_sha256": "8d76e6f16221b2d867ed0d87973534f40bb03a628c890c5d2c4ac32d31387327"
       }
     ],
     "redirects": {
